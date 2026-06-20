@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lectures · TG POLYCET — Ramanuja Fundamentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TG POLYCET · Lectures — Material 3 inspired, deep-space theme
+   ============================================================ */
+:root{
+  --m3-primary:#9ecbff;
+  --m3-primary-dim:#6fa8e8;
+  --m3-secondary:#ffd479;
+  --m3-tertiary:#ff9fc7;
+  --m3-surface:#0c0f1c;
+  --m3-surface-1:#11142450;
+  --m3-surface-2:#161a2cb3;
+  --m3-surface-3:#1d2238;
+  --m3-outline:#2a2f4a;
+  --m3-on-surface:#eef1fb;
+  --m3-on-surface-variant:#a6acc9;
+  --math:#7cc4ff;
+  --physics:#ffb15c;
+  --chemistry:#79e8b0;
+  --r-xl:24px;
+  --r-lg:20px;
+  --r-md:16px;
+  --r-sm:12px;
+  --shadow-1:0 1px 2px rgba(0,0,0,.4), 0 2px 12px rgba(0,0,0,.35);
+  --shadow-2:0 8px 28px rgba(0,0,0,.45);
+}
+
+[data-theme="light"]{
+  --m3-surface:#f4f6fb;
+  --m3-surface-1:#ffffff80;
+  --m3-surface-2:#ffffffcc;
+  --m3-surface-3:#eef1f9;
+  --m3-outline:#dde1ee;
+  --m3-on-surface:#1a1d2b;
+  --m3-on-surface-variant:#5b6076;
+  --shadow-1:0 1px 2px rgba(20,25,50,.08), 0 2px 12px rgba(20,25,50,.06);
+  --shadow-2:0 8px 28px rgba(20,25,50,.12);
+}
+[data-theme="light"] body{
+  background:
+    radial-gradient(1100px 600px at 85% -10%, #dce6ff 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, #f3e3ff 0%, transparent 55%),
+    var(--m3-surface);
+}
+[data-theme="light"] .stars{opacity:.15;}
+[data-theme="light"] .topbar{
+  background:linear-gradient(180deg, #f4f6fbf2 60%, #f4f6fb99 100%);
+  border-bottom:1px solid #00000010;
+}
+[data-theme="light"] .icon-btn{border-color:#00000014; background:#0000000a; color:var(--m3-on-surface);}
+[data-theme="light"] .icon-btn:hover{background:#00000014;}
+[data-theme="light"] .duration-badge{background:#000000b0; color:#fff;}
+[data-theme="light"] .toast{background:#ffffff; color:var(--m3-on-surface);}
+[data-theme="light"] .card,
+[data-theme="light"] .cl-card{box-shadow:var(--shadow-1);}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Manrope', system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, #1a2550 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, #2a1438 0%, transparent 55%),
+    var(--m3-surface);
+  color:var(--m3-on-surface);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.brand,.nav-label{font-family:'Lexend', sans-serif;}
+::selection{background:var(--m3-primary); color:#0c0f1c;}
+
+/* subtle starfield */
+.stars{position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff8 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 70% 65%, #fff6 50%, transparent 100%),
+    radial-gradient(1px 1px at 40% 80%, #fff5 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 15%, #fff7 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 45%, #fff5 50%, transparent 100%);
+  background-size:600px 600px;
+}
+
+/* ---------- App shell ---------- */
+.app{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 18px 40px;}
+
+/* ---------- Top app bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  padding:18px 18px 14px;
+  margin:0 -18px;
+  backdrop-filter:blur(18px) saturate(140%);
+  background:linear-gradient(180deg, #0c0f1ce6 60%, #0c0f1c99 100%);
+  border-bottom:1px solid #ffffff0d;
+}
+.topbar-row{display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:1180px; margin:0 auto;}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand-mark{
+  width:38px; height:38px; border-radius:12px;
+  background:linear-gradient(135deg, var(--m3-primary), #6f8dff);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; color:#0c0f1c; font-size:16px; font-family:'Lexend',sans-serif;
+  box-shadow:0 4px 14px #6f8dff55;
+}
+.brand-text{display:flex; flex-direction:column; line-height:1.1;}
+.brand-text .t1{font-size:15px; font-weight:700; letter-spacing:.2px;}
+.brand-text .t2{font-size:11.5px; color:var(--m3-on-surface-variant); font-weight:500;}
+.icon-btn{
+  width:42px; height:42px; border-radius:50%; border:1px solid #ffffff14;
+  background:#ffffff0a; display:flex; align-items:center; justify-content:center;
+  color:var(--m3-on-surface); cursor:pointer; transition:.2s ease;
+}
+.icon-btn:hover{background:#ffffff14; transform:translateY(-1px);}
+.icon-btn svg{width:20px; height:20px;}
+
+/* ---------- Search ---------- */
+.search-wrap{margin-top:16px; max-width:1180px; margin-left:auto; margin-right:auto;}
+.search-box{
+  display:flex; align-items:center; gap:10px;
+  background:var(--m3-surface-3); border:1px solid var(--m3-outline);
+  border-radius:28px; padding:12px 18px;
+  transition:.25s ease;
+}
+.search-box:focus-within{
+  border-color:var(--m3-primary-dim);
+  box-shadow:0 0 0 4px #6fa8e826;
+}
+.search-box svg{flex-shrink:0; width:20px; height:20px; color:var(--m3-on-surface-variant);}
+.search-box input{
+  flex:1; background:none; border:none; outline:none;
+  color:var(--m3-on-surface); font-size:15px; font-family:inherit;
+}
+.search-box input::placeholder{color:#7a8099;}
+.clear-btn{
+  display:none; width:22px; height:22px; border-radius:50%; border:none;
+  background:#ffffff1a; color:var(--m3-on-surface-variant); cursor:pointer;
+  align-items:center; justify-content:center; font-size:14px;
+}
+
+/* ---------- Filter chips ---------- */
+.chip-row{
+  display:flex; gap:10px; overflow-x:auto; padding:16px 2px 4px;
+  scrollbar-width:none;
+}
+.chip-row::-webkit-scrollbar{display:none;}
+.chip{
+  flex:0 0 auto; display:flex; align-items:center; gap:7px;
+  padding:9px 18px; border-radius:50px;
+  border:1px solid var(--m3-outline);
+  background:var(--m3-surface-2);
+  color:var(--m3-on-surface-variant);
+  font-size:13.5px; font-weight:600; cursor:pointer;
+  transition:.2s ease; user-select:none; white-space:nowrap;
+}
+.chip .dot{width:8px; height:8px; border-radius:50%; background:currentColor;}
+.chip:hover{border-color:#ffffff30; color:var(--m3-on-surface);}
+.chip.active{
+  background:var(--m3-primary); color:#0c1426; border-color:var(--m3-primary);
+  box-shadow:0 4px 16px #9ecbff3d;
+}
+.chip[data-subject="Mathematics"].active{background:var(--math); box-shadow:0 4px 16px #7cc4ff40;}
+.chip[data-subject="Physics"].active{background:var(--physics); box-shadow:0 4px 16px #ffb15c40;}
+.chip[data-subject="Chemistry"].active{background:var(--chemistry); box-shadow:0 4px 16px #79e8b040;}
+
+/* ---------- Section heading ---------- */
+.section{margin-top:30px;}
+.section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px;}
+.section-head h2{font-size:18px; font-weight:700; margin:0; letter-spacing:.2px;}
+.section-head .sub{font-size:12.5px; color:var(--m3-on-surface-variant); font-weight:500;}
+.see-all{font-size:12.5px; color:var(--m3-primary); font-weight:600; cursor:pointer; background:none; border:none;}
+
+/* ---------- Continue Learning (horizontal scroll) ---------- */
+.cl-scroll{display:flex; gap:14px; overflow-x:auto; padding:4px 2px 10px; scroll-snap-type:x proximity;}
+.cl-scroll::-webkit-scrollbar{display:none;}
+.cl-card{
+  flex:0 0 auto; width:260px; scroll-snap-align:start;
+  border-radius:var(--r-lg); overflow:hidden; position:relative;
+  background:var(--m3-surface-3); border:1px solid var(--m3-outline);
+  cursor:pointer; transition:transform .25s ease, box-shadow .25s ease;
+}
+.cl-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-2);}
+.cl-thumb{position:relative; height:130px; overflow:hidden;}
+.cl-thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+.cl-card:hover .cl-thumb img{transform:scale(1.06);}
+.cl-thumb::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, #0c0f1ce0 100%);}
+.cl-progress-wrap{position:absolute; left:10px; right:10px; bottom:10px; z-index:2;}
+.cl-progress-bg{height:4px; border-radius:3px; background:#ffffff30; overflow:hidden;}
+.cl-progress-fill{height:100%; background:var(--m3-primary); border-radius:3px;}
+.cl-play{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:42px; height:42px; border-radius:50%; background:#ffffffe6;
+  display:flex; align-items:center; justify-content:center; z-index:2;
+  opacity:0; transition:opacity .2s ease;
+}
+.cl-card:hover .cl-play{opacity:1;}
+.cl-play svg{width:18px; height:18px; color:#0c0f1c; margin-left:2px;}
+.cl-body{padding:12px 14px 14px;}
+.cl-subject{font-size:10.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase;}
+.cl-title{font-size:14px; font-weight:700; margin:4px 0 6px; line-height:1.3;}
+.cl-meta{font-size:11.5px; color:var(--m3-on-surface-variant); display:flex; justify-content:space-between;}
+
+/* ---------- Lecture grid cards ---------- */
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:16px;}
+.card{
+  background:var(--m3-surface-2);
+  border:1px solid var(--m3-outline);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  display:flex; flex-direction:column;
+  backdrop-filter:blur(10px);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease;
+  animation:fadeUp .5s ease both;
+}
+.card:hover{transform:translateY(-5px); box-shadow:var(--shadow-2); border-color:#ffffff26;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+.thumb{position:relative; height:158px; overflow:hidden;}
+.thumb img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .45s ease;}
+.card:hover .thumb img{transform:scale(1.07);}
+.thumb-overlay{position:absolute; inset:0; background:linear-gradient(180deg, transparent 55%, #00000099 100%);}
+.duration-badge{
+  position:absolute; right:10px; bottom:10px;
+  background:#000000a8; backdrop-filter:blur(6px);
+  padding:4px 9px; border-radius:8px; font-size:11px; font-weight:600;
+  display:flex; align-items:center; gap:4px;
+}
+.duration-badge svg{width:12px; height:12px;}
+.subject-badge{
+  position:absolute; left:10px; top:10px;
+  padding:4px 11px; border-radius:50px; font-size:10.5px; font-weight:700;
+  letter-spacing:.4px; text-transform:uppercase; color:#0c0f1c;
+}
+.subject-badge.Mathematics{background:var(--math);}
+.subject-badge.Physics{background:var(--physics);}
+.subject-badge.Chemistry{background:var(--chemistry);}
+
+.card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1;}
+.chapter-tag{font-size:11px; color:var(--m3-on-surface-variant); font-weight:600;}
+.card-title{font-size:15.5px; font-weight:700; line-height:1.35; margin:0;}
+.faculty-row{display:flex; align-items:center; gap:8px; margin-top:2px;}
+.faculty-avatar{
+  width:24px; height:24px; border-radius:50%;
+  background:linear-gradient(135deg,#6f8dff,#9ecbff);
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:800; color:#0c0f1c; flex-shrink:0;
+}
+.faculty-name{font-size:12.5px; color:var(--m3-on-surface-variant); font-weight:500;}
+
+.watch-btn{
+  margin-top:8px; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 16px; border-radius:50px; border:none;
+  background:linear-gradient(135deg, var(--m3-primary), #6f8dff);
+  color:#0c1426; font-weight:700; font-size:13.5px; font-family:inherit;
+  cursor:pointer; transition:.2s ease; box-shadow:0 4px 14px #6f8dff3a;
+}
+.watch-btn:hover{filter:brightness(1.08); transform:translateY(-1px);}
+.watch-btn:active{transform:translateY(0) scale(.98);}
+.watch-btn svg{width:16px; height:16px;}
+
+.new-pill{
+  position:absolute; left:10px; top:10px; z-index:2;
+  background:var(--m3-tertiary); color:#2a0c1d; font-size:10px; font-weight:800;
+  padding:4px 10px; border-radius:50px; letter-spacing:.4px;
+}
+
+/* empty state */
+.empty{
+  grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--m3-on-surface-variant);
+}
+.empty .emoji{font-size:38px; margin-bottom:10px;}
+.empty h3{color:var(--m3-on-surface); font-size:16px; margin:0 0 6px;}
+.empty p{font-size:13px; margin:0;}
+
+/* toast */
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+  background:#1d2238; border:1px solid var(--m3-outline); color:var(--m3-on-surface);
+  padding:12px 20px; border-radius:50px; font-size:13px; font-weight:600;
+  box-shadow:var(--shadow-2); opacity:0; pointer-events:none; transition:.3s ease; z-index:40;
+  display:flex; align-items:center; gap:8px;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.toast svg{width:16px; height:16px; color:var(--m3-primary);}
+
+/* responsive */
+@media (min-width:760px){
+  .grid{grid-template-columns:repeat(auto-fill, minmax(290px,1fr));}
+}
+@media (max-width:420px){
+  .cl-card{width:220px;}
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<!-- ================= Top App Bar ================= -->
+<div class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <div class="brand-mark">RF</div>
+      <div class="brand-text">
+        <span class="t1">Ramanuja Fundamentals</span>
+        <span class="t2">TG POLYCET · Video Lectures</span>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle dark/light mode">
+      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="Search lectures, chapters, faculty…" autocomplete="off">
+      <button class="clear-btn" id="clearSearch">✕</button>
+    </div>
+  </div>
+
+  <div class="chip-row" id="chipRow">
+    <div class="chip active" data-subject="All"><span class="dot" style="background:var(--m3-primary)"></span>All Subjects</div>
+    <div class="chip" data-subject="Mathematics"><span class="dot" style="background:var(--math)"></span>Mathematics</div>
+    <div class="chip" data-subject="Physics"><span class="dot" style="background:var(--physics)"></span>Physics</div>
+    <div class="chip" data-subject="Chemistry"><span class="dot" style="background:var(--chemistry)"></span>Chemistry</div>
+  </div>
+</div>
+
+<!-- ================= App Content ================= -->
+<div class="app">
+
+  <!-- Recently Added -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Recently Added</h2>
+      <span class="see-all" id="recentSeeAll">See all</span>
+    </div>
+    <div class="cl-scroll" id="recentScroll"></div>
+  </div>
+
+  <!-- All Lectures -->
+  <div class="section">
+    <div class="section-head">
+      <h2 id="gridTitle">All Lectures</h2>
+      <span class="sub" id="resultCount"></span>
+    </div>
+    <div class="grid" id="lectureGrid"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+  <span id="toastMsg">Opening lecture…</span>
+</div>
+
+<script>
+/* ===========================================================
+   LECTURE DATA
+   Replace thumbnail / videoUrl values below — no other code
+   needs to change. Add new objects to the array the same way.
+   =========================================================== */
+const lectures = [
+  {
+    id: "math-trig-01",
+    title: "Trigonometry Basics",
+    subject: "Mathematics",
+    chapter: "Trigonometric Ratios",
+    duration: "45 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/math-trigonometry-basics",
+    addedOn: "2026-06-18"
+  },
+  {
+    id: "phy-laws-01",
+    title: "Laws of Motion",
+    subject: "Physics",
+    chapter: "Newtonian Mechanics",
+    duration: "38 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/physics-laws-of-motion",
+    addedOn: "2026-06-17"
+  },
+  {
+    id: "chem-mole-01",
+    title: "Mole Concept Explained",
+    subject: "Chemistry",
+    chapter: "Stoichiometry",
+    duration: "52 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/chemistry-mole-concept",
+    addedOn: "2026-06-19"
+  },
+  {
+    id: "math-quad-01",
+    title: "Quadratic Equations — Full Guide",
+    subject: "Mathematics",
+    chapter: "Algebra",
+    duration: "41 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/math-quadratic-equations",
+    addedOn: "2026-06-12"
+  },
+  {
+    id: "phy-electro-01",
+    title: "Current Electricity",
+    subject: "Physics",
+    chapter: "Electricity & Circuits",
+    duration: "49 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/physics-current-electricity",
+    addedOn: "2026-06-15"
+  },
+  {
+    id: "chem-organic-01",
+    title: "Introduction to Organic Chemistry",
+    subject: "Chemistry",
+    chapter: "Organic Compounds",
+    duration: "55 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1554475901-4538ddfbccc2?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/chemistry-organic-intro",
+    addedOn: "2026-06-10"
+  },
+  {
+    id: "math-coordinate-01",
+    title: "Coordinate Geometry Essentials",
+    subject: "Mathematics",
+    chapter: "Coordinate Geometry",
+    duration: "36 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80&auto=format&fit=crop&sat=-30",
+    videoUrl: "https://your-video-link.com/math-coordinate-geometry",
+    addedOn: "2026-06-08"
+  },
+  {
+    id: "phy-optics-01",
+    title: "Reflection & Refraction of Light",
+    subject: "Physics",
+    chapter: "Optics",
+    duration: "44 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1617791160505-6f00504e3519?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/physics-optics",
+    addedOn: "2026-06-05"
+  },
+  {
+    id: "chem-periodic-01",
+    title: "Periodic Table Trends",
+    subject: "Chemistry",
+    chapter: "Periodic Classification",
+    duration: "33 min",
+    faculty: "Expert Faculty",
+    thumbnail: "https://images.unsplash.com/photo-1628595351029-c2bf17511435?w=600&q=80&auto=format&fit=crop",
+    videoUrl: "https://your-video-link.com/chemistry-periodic-table",
+    addedOn: "2026-06-02"
+  }
+];
+
+/* ===========================================================
+   STATE
+   =========================================================== */
+let activeSubject = "All";
+let searchTerm = "";
+
+const grid = document.getElementById("lectureGrid");
+const resultCount = document.getElementById("resultCount");
+const gridTitle = document.getElementById("gridTitle");
+const recentScroll = document.getElementById("recentScroll");
+const toast = document.getElementById("toast");
+const toastMsg = document.getElementById("toastMsg");
+
+function subjectColor(subject){
+  return subject === "Mathematics" ? "var(--math)" : subject === "Physics" ? "var(--physics)" : "var(--chemistry)";
+}
+
+function initials(name){
+  return name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+}
+
+/* ---------- Watch Now action ---------- */
+function watchLecture(lecture){
+  window.open(lecture.videoUrl, "_blank");
+  showToast(`Opening "${lecture.title}"…`);
+}
+
+function showToast(msg){
+  toastMsg.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=> toast.classList.remove("show"), 2400);
+}
+
+/* ---------- Card builders ---------- */
+function lectureCardHTML(lecture, isNew){
+  return `
+  <div class="card" data-id="${lecture.id}">
+    <div class="thumb">
+      <img src="${lecture.thumbnail}" alt="${lecture.title}" loading="lazy">
+      <div class="thumb-overlay"></div>
+      <span class="subject-badge ${lecture.subject}">${lecture.subject}</span>
+      ${isNew ? `<span class="new-pill" style="left:auto; right:10px;">NEW</span>` : ``}
+      <span class="duration-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        ${lecture.duration}
+      </span>
+    </div>
+    <div class="card-body">
+      <span class="chapter-tag">${lecture.chapter}</span>
+      <h3 class="card-title">${lecture.title}</h3>
+      <div class="faculty-row">
+        <div class="faculty-avatar">${initials(lecture.faculty)}</div>
+        <span class="faculty-name">${lecture.faculty}</span>
+      </div>
+      <button class="watch-btn" data-watch="${lecture.id}">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Watch Now
+      </button>
+    </div>
+  </div>`;
+}
+
+function clCardHTML(lecture){
+  return `
+  <div class="cl-card" data-id="${lecture.id}">
+    <div class="cl-thumb">
+      <img src="${lecture.thumbnail}" alt="${lecture.title}" loading="lazy">
+      <div class="cl-play">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+    </div>
+    <div class="cl-body">
+      <span class="cl-subject" style="color:${subjectColor(lecture.subject)}">${lecture.subject}</span>
+      <h4 class="cl-title">${lecture.title}</h4>
+      <div class="cl-meta">
+        <span>${lecture.chapter}</span>
+        <span>${lecture.duration}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Renderers ---------- */
+function renderGrid(){
+  const filtered = lectures.filter(l=>{
+    const matchesSubject = activeSubject === "All" || l.subject === activeSubject;
+    const term = searchTerm.trim().toLowerCase();
+    const matchesSearch = !term ||
+      l.title.toLowerCase().includes(term) ||
+      l.chapter.toLowerCase().includes(term) ||
+      l.faculty.toLowerCase().includes(term) ||
+      l.subject.toLowerCase().includes(term);
+    return matchesSubject && matchesSearch;
+  });
+
+  gridTitle.textContent = activeSubject === "All" ? "All Lectures" : `${activeSubject} Lectures`;
+  resultCount.textContent = `${filtered.length} lecture${filtered.length!==1?"s":""}`;
+
+  if(filtered.length === 0){
+    grid.innerHTML = `
+      <div class="empty">
+        <div class="emoji">🔍</div>
+        <h3>No lectures found</h3>
+        <p>Try a different keyword or subject filter.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(l=>{
+    const isNew = isRecent(l.addedOn);
+    return lectureCardHTML(l, isNew);
+  }).join("");
+}
+
+function isRecent(dateStr){
+  const days = (Date.now() - new Date(dateStr).getTime()) / 86400000;
+  return days <= 7;
+}
+
+function renderRecentlyAdded(){
+  const recent = [...lectures]
+    .sort((a,b)=> new Date(b.addedOn) - new Date(a.addedOn))
+    .slice(0,6);
+  recentScroll.innerHTML = recent.map(l=> clCardHTML(l)).join("");
+}
+
+/* ---------- Event delegation ---------- */
+document.body.addEventListener("click", (e)=>{
+  const watchBtn = e.target.closest("[data-watch]");
+  if(watchBtn){
+    const lecture = lectures.find(l=> l.id === watchBtn.dataset.watch);
+    if(lecture) watchLecture(lecture);
+    return;
+  }
+  const card = e.target.closest(".card, .cl-card");
+  if(card){
+    const lecture = lectures.find(l=> l.id === card.dataset.id);
+    if(lecture) watchLecture(lecture);
+  }
+});
+
+document.getElementById("chipRow").addEventListener("click", (e)=>{
+  const chip = e.target.closest(".chip");
+  if(!chip) return;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+  chip.classList.add("active");
+  activeSubject = chip.dataset.subject;
+  renderGrid();
+});
+
+const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+searchInput.addEventListener("input", (e)=>{
+  searchTerm = e.target.value;
+  clearSearch.style.display = searchTerm ? "flex" : "none";
+  renderGrid();
+});
+clearSearch.addEventListener("click", ()=>{
+  searchInput.value = "";
+  searchTerm = "";
+  clearSearch.style.display = "none";
+  renderGrid();
+  searchInput.focus();
+});
+
+document.getElementById("recentSeeAll").addEventListener("click", ()=>{
+  document.getElementById("lectureGrid").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------- Theme toggle (dark/light) ---------- */
+const themeToggle = document.getElementById("themeToggle");
+const iconMoon = document.getElementById("iconMoon");
+const iconSun = document.getElementById("iconSun");
+const THEME_KEY = "tgpolycet_theme";
+
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  iconMoon.style.display = theme === "dark" ? "block" : "none";
+  iconSun.style.display = theme === "light" ? "block" : "none";
+  localStorage.setItem(THEME_KEY, theme);
+}
+
+const savedTheme = localStorage.getItem(THEME_KEY) ||
+  (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", ()=>{
+  const current = document.documentElement.getAttribute("data-theme");
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+
+/* ---------- Init ---------- */
+renderRecentlyAdded();
+renderGrid();
+</script>
+</body>
+</html>
